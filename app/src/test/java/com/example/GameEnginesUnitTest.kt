@@ -141,6 +141,43 @@ class GameEnginesUnitTest {
         }
     }
 
+    @Test
+    fun carromStateSerializationRoundTripsExactBoard() {
+        val original = CarromGameState(
+            mode = CarromMode.VS_AI,
+            difficulty = CarromDifficulty.EXPERT,
+            discs = CarromPhysicsEngine.createInitialRack().mapIndexed { index, disc ->
+                when (index) {
+                    1 -> disc.copy(x = 0.4215f, y = -0.3125f, pocketed = false)
+                    2 -> disc.copy(pocketed = true)
+                    else -> disc
+                }
+            },
+            currentPlayer = 1,
+            strikerPosNormalized = 0.35f,
+            queenStatus = QueenStatus.PENDING_COVER_WHITE,
+            whiteScore = 4,
+            blackScore = 2,
+            shotCount = 7
+        )
+        val payload = CarromPhysicsEngine.serializeState(original)
+        val restored = CarromPhysicsEngine.deserializeState(payload)
+        assertNotNull("Deserialized Carrom state should not be null", restored)
+        assertEquals(original.mode, restored!!.mode)
+        assertEquals(original.difficulty, restored.difficulty)
+        assertEquals(original.currentPlayer, restored.currentPlayer)
+        assertEquals(original.queenStatus, restored.queenStatus)
+        assertEquals(original.whiteScore, restored.whiteScore)
+        assertEquals(original.blackScore, restored.blackScore)
+        assertEquals(original.shotCount, restored.shotCount)
+        assertEquals(original.strikerPosNormalized, restored.strikerPosNormalized, 0.001f)
+        assertEquals(original.discs.size, restored.discs.size)
+        assertEquals(0.4215f, restored.discs[1].x, 0.001f)
+        assertEquals(-0.3125f, restored.discs[1].y, 0.001f)
+        assertTrue(restored.discs[2].pocketed)
+        assertNull(CarromPhysicsEngine.deserializeState("invalid-payload"))
+    }
+
     // ======================== CHESS TESTS ========================
 
     @Test

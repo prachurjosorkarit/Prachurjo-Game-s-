@@ -1,15 +1,13 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Prachurjo Games</string>
-    <string name="app_tagline">Play Beyond Imagination.</string>
-    <string name="developer_name">Prachurjo Sorkar Porosh</string>
-    <string name="version_label">Version 1.0.0</string>
-    <string name="nav_home">Home</string>
-    <string name="nav_games">Games</string>
-    <string name="nav_studio">Studio</string>
-    <string name="nav_awards">Awards</string>
-    <string name="nav_profile">Profile</string>
-    <string name="search_games_hint">Search Carrom, Chess, 16 Guti…</string>
-    <string name="coming_soon_badge">Coming Soon</string>
-    <string name="offline_ready_badge">100% Offline</string>
+    <string name="tab_home">Lobby</string>
+    <string name="tab_tournaments">Cups</string>
+    <string name="tab_shop">Vault</string>
+    <string name="tab_profile">Profile</string>
+    <string name="mode_vs_ai">Play vs AI</string>
+    <string name="mode_pass_and_play">2P Pass &amp; Play</string>
+    <string name="mode_tournaments">Tournaments</string>
+    <string name="action_rematch">Rematch</string>
+    <string name="action_lobby">Back to Lobby</string>
+    <string name="action_claim_bonus">Claim Daily Bonus</string>
 </resources>

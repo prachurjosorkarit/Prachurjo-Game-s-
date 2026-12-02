@@ -1,6 +1,6 @@
 PRACHURJO GAMES — BUILD & VERIFICATION REPORT
 ============================================================
-Build Date/Time (UTC) : 2026-12-02 06:39 UTC
+Build Date/Time (UTC) : 2026-12-02 07:01 UTC
 Build Variant         : Debug (Signed with debug.keystore)
 App Name              : Prachurjo Games
 Developer             : Prachurjo Sorkar Porosh
@@ -13,7 +13,7 @@ APK OUTPUTS
 Debug APK Filename    : Prachurjo-Games-v1.0.0-debug.apk
 Relative Path         : build-output/debug/Prachurjo-Games-v1.0.0-debug.apk
 Absolute Path         : /app/applet/build-output/debug/Prachurjo-Games-v1.0.0-debug.apk
-File Size             : 23,255,651 bytes (~22.18 MB)
+File Size             : 23,672,681 bytes (~22.58 MB)
 Debug Signing Status  : Signed with project debug.keystore (verified non-empty)
 
 Release APK Status    : NOT GENERATED (release keystore credentials not present)
@@ -28,10 +28,10 @@ To Build Signed Release APK:
 
 TESTS EXECUTED
 ------------------------------------------------------------
-1. com.example.GameEnginesUnitTest (JVM): 20 tests run, 20 PASSED, 0 failed, 0 skipped
+1. com.example.GameEnginesUnitTest (JVM): 21 tests run, 21 PASSED, 0 failed, 0 skipped
    - Carrom: 19-coin rack setup, physics boundary clamping & momentum transfer,
      corner pocket capture, Queen & Cover + Return rules, Striker Foul penalty,
-     AI shot planning across Beginner/Normal/Expert.
+     AI shot planning across Beginner/Normal/Expert, exact state serialization round-trip.
    - Chess: Opening 20 legal moves & FEN round-trip, Kingside & Queenside Castling,
      En Passant capture, 4-piece Pawn Promotion, Scholar's Mate checkmate & Stalemate,
      all 10 bundled tactical puzzles validated legal, Alpha-Beta AI mate-in-1.
