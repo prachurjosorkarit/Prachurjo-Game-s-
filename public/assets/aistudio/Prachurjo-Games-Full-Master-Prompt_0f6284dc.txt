@@ -1,0 +1,653 @@
+PRACHURJO GAMES — MASTER ANDROID GAME PLATFORM IMPLEMENTATION PROMPT
+Version: 1.0.0 Developer: Prachurjo Sorkar Porosh Tagline: Play Beyond
+Imagination. Platform: Android Primary Experience: Fully Offline,
+Premium, Realistic 3D Board & Mini Games Default App Theme: Premium
+White
+
+============================================================ 1. ROLE AND
+PRIMARY OBJECTIVE
+============================================================
+
+Act as a senior Android game architect, Kotlin engineer, gameplay
+programmer, UI/UX designer, 3D game developer, QA engineer, and
+release/build engineer.
+
+Build a production-quality Android application named “Prachurjo Games”.
+This is a long-term, expandable offline gaming platform. Version 1.0
+must contain three complete, playable games: 1. Carrom 2. Chess 3. 16
+Guti (Sholo Guti)
+
+The application must be designed so more games can be added gradually in
+later versions without rewriting the existing games or the core
+application.
+
+IMPORTANT: - First inspect and audit the existing project, if one is
+provided. - Preserve useful existing code and assets. Do not delete or
+replace working features without a clear technical reason. - Do not
+create only a mockup, static UI, prototype, or fake gameplay. - All
+three Version 1.0 games must have working rules, input, turns,
+scoring/win conditions, and playable local modes. - Do not claim a
+feature is complete unless it is implemented and tested. - If a
+requested feature cannot be completed reliably, document it clearly
+instead of adding a fake button or placeholder. - Do not silently invent
+game rules. Implement standard, clearly documented rules and provide a
+Rules screen. For regional 16 Guti rule variations, make the rules
+configurable where practical and state the default variant used.
+
+============================================================ 2. BRANDING
+AND APP IDENTITY
+============================================================
+
+App Name: Prachurjo Games Developer Name: Prachurjo Sorkar Porosh
+Tagline: Play Beyond Imagination. Initial Version Name: 1.0.0 Suggested
+Android applicationId / package name: pro.prachurjo.games
+
+Use the same correct branding throughout: - Launcher app name - App
+icon - Splash screen - Home screen - Game loading screens - Settings -
+Studio - About screen - APK metadata and release notes
+
+Do not use unrelated old app names, placeholder developer names, or
+generic template branding.
+
+LOGO REQUIREMENTS: Create a distinctive, polished, memorable logo for
+Prachurjo Games. Creative direction: - A clean gaming emblem combining
+board-game identity in an original way, such as a chess knight
+silhouette and a carrom coin/board motif. - Premium white base with a
+refined blue accent palette. - Strong silhouette that remains
+recognizable at small launcher-icon sizes. - Professional typography for
+the full wordmark. - Create adaptive Android launcher icon assets, a
+high-resolution master logo, splash-screen logo, and suitable monochrome
+icon assets where supported. - Keep the icon legible; avoid excessive
+tiny details. - Do not copy an existing game company’s logo or
+trademark.
+
+============================================================ 3. PRODUCT
+PRINCIPLES ============================================================
+
+Core principles: - Offline-first: core gameplay and all included assets
+must work without an internet connection. - Free customization: all
+themes, board appearances, backgrounds, sound packs, and included
+customization options are unlocked. No subscription, paywall, or paid
+theme system. - Real gameplay: correct rules and believable
+physical/game-piece behavior matter more than decorative effects. -
+Premium design: clean, modern, iOS-inspired visual quality while
+remaining native and comfortable on Android. - Expandable architecture:
+future games must be addable as independent modules. -
+Performance-aware: adapt graphics and effects to the device’s real
+capabilities. - Accessible controls: clear touch targets, readable text,
+and configurable sound, vibration, and animation.
+
+Do not add mandatory account creation, online matchmaking, cloud
+services, advertisements, analytics, or network permissions unless
+explicitly approved. The app should not require internet for normal use.
+
+============================================================ 4.
+TECHNOLOGY AND ARCHITECTURE
+============================================================
+
+Preferred technology: - Kotlin - Android Studio - Jetpack Compose for
+app navigation, menus, settings, profiles, and studio UI - Room Database
+for local persistence - DataStore for lightweight preferences -
+Coroutines and Flow for asynchronous work and state - Modular Gradle
+project structure - A suitable 3D rendering solution for 3D scenes
+(evaluate a maintained Android-compatible engine/library such as libGDX
+or Filament, or another technically justified option) - Custom
+Canvas/Compose rendering may be used for 2D interfaces and board
+overlays. - Use a physics engine or a well-tested deterministic custom
+physics implementation for Carrom.
+
+Before choosing a 3D engine, check Android compatibility, maintenance
+status, build compatibility, device performance, licensing, and asset
+pipeline. Explain the choice in the README.
+
+Suggested modular structure (adapt to the actual engine and project):
+PrachurjoGames/ app/ core/ common/ database/ datastore/ audio/
+animation/ rendering/ physics/ navigation/ design-system/ games/ carrom/
+domain/ engine/ rendering/ ui/ assets/ chess/ domain/ engine/ rendering/
+ui/ assets/ sixteen-guti/ domain/ engine/ rendering/ ui/ assets/ studio/
+profile/ achievements/ statistics/ backup/ build-output/ README.md
+
+Architecture requirements: - Keep each game’s rules and state management
+independent from UI rendering. - Define a common GameModule /
+GameDescriptor interface for registration, metadata, launch, settings,
+and lifecycle. - Game modules must not directly depend on one another. -
+Shared systems should be reusable: audio, themes, player profiles,
+save/load, statistics, achievements, and common UI. - Add a game
+registry so future games can be registered without rewriting Home or
+navigation. - Use clear separation of UI, domain logic, data, and
+rendering. - Avoid giant single-file implementations. - Add tests for
+game rules and important state transitions.
+
+============================================================ 5. VERSION
+1.0 HOME AND NAVIGATION
+============================================================
+
+Create a polished Premium White home experience.
+
+Suggested colors: - Main background: #F7F8FC - Surface/cards: #FFFFFF -
+Primary accent: #2563EB - Main text: #171717 - Secondary text: #858B98 -
+Borders: #E9ECF2
+
+Use restrained shadows, rounded cards, clear typography, consistent
+spacing, smooth transitions, and subtle glass effects. Avoid excessive
+blur that harms readability or performance.
+
+Main bottom navigation: 1. Home 2. Games 3. Studio 4. Awards 5. Profile
+
+Home screen content: - App logo and name - Welcome area - Search games -
+Featured games - Continue playing / recently played - Game categories -
+All games - Coming Soon section - Favorite games - Quick access to
+Studio - Settings shortcut
+
+Version 1.0 must show Carrom, Chess, and 16 Guti as available and
+playable. Future games must be clearly labelled “Coming Soon” and must
+not pretend to launch.
+
+Create polished empty states, loading states, error states, and
+confirmation dialogs.
+
+============================================================ 6. GAME 1 —
+CARROM ============================================================
+
+Create a complete Carrom game with realistic 3D presentation and
+dependable gameplay.
+
+VISUAL DIRECTION: Use the user’s attached Carrom screenshot as a visual
+reference for the general composition and perspective: a square wooden
+carrom board, cream playing surface, dark wooden raised frame, four
+corner pockets, coins and striker, and a warm wooden-room/table
+environment. Do not copy any proprietary assets. Create original assets
+and improve clarity, detail, lighting, and material quality.
+
+Board and environment: - Detailed wooden board frame and playing
+surface - Accurate board markings and four corner pockets - Realistic
+wood grain and subtle surface imperfections - Coins with believable
+thickness, material, highlights, and shadows - Queen coin with a
+distinct red appearance - Striker with configurable appearance -
+Table/floor environment and optional virtual gaming room - Correct
+perspective and board proportions - Soft but clear contact shadows -
+Realistic lighting and reflections, without making the surface visually
+confusing
+
+GAMEPLAY AND PHYSICS: - Touch/drag aiming and power control - Clear
+aiming guide, with optional trajectory preview - Striker placement
+according to the selected rule set - Realistic collision response
+between striker and coins - Friction, momentum, restitution/bounce, and
+damping tuned to feel like Carrom - Accurate pocket detection - Prevent
+coins from passing through board boundaries - Handle simultaneous and
+repeated collisions robustly - Correct turn switching and foul
+handling - Queen and cover rules - Correct score calculation and
+end-of-match conditions - Provide a Rules screen and a Practice mode -
+Avoid fake speed or scripted outcomes; gameplay must be driven by actual
+simulation
+
+MODES: - Local 2-player mode on one device - Local 4-player mode if the
+layout and rules are implemented correctly - Player vs AI - Practice
+mode - Match replay if implemented reliably
+
+CONTROLS: - Drag to aim - Power meter - Release to shoot - Optional fine
+aiming controls - Pause, resume, restart, rematch - Sound, vibration,
+and visual feedback settings
+
+AI: - Implement a real decision-making opponent using board state and
+shot evaluation. - Difficulty levels: Beginner, Normal, Expert. - AI
+should obey the same rules and physics as the human player. - Do not use
+random shots as a substitute for AI.
+
+CAMERA: - Top view - Fixed angled 3D view - Zoom controls - Optional
+rotatable camera, with sensible limits - Keep aiming and touch mapping
+accurate at every camera angle. - Provide a simple camera reset.
+
+============================================================ 7. GAME 2 —
+CHESS ============================================================
+
+Create a complete Chess game using a correct, tested rules engine.
+
+VISUALS: - High-quality 3D chessboard and pieces - Multiple board
+materials and piece sets - Realistic wood, marble, or other free
+included materials - Contact shadows and appropriate lighting - Readable
+squares and selected-piece highlighting - Optional 2D/classic board mode
+for performance and accessibility
+
+RULES: - Standard legal chess moves - Check and checkmate - Stalemate -
+Castling - En passant - Pawn promotion - Draw conditions, including
+repetition and move-count rules as supported by the chosen rules
+engine - Legal-move validation - Turn management - Move history and
+notation - Game result detection - Undo/redo where supported without
+corrupting match state
+
+MODES: - Local 2-player pass-and-play - Player vs AI - Practice mode -
+Chess puzzles only if actual validated puzzles are included
+
+AI: - Difficulty levels: Beginner, Easy, Medium, Hard, Expert. - Use a
+legitimate chess search/evaluation approach or a reputable rules/engine
+library with compatible licensing. - Clearly document the AI
+implementation and licensing. - Do not mislabel a random-move opponent
+as AI.
+
+FEATURES: - Drag-and-drop or tap-to-move controls - Legal move
+indicators - Last-move highlight - Check indicator - Chess clock with
+configurable time controls - Move list - Undo - Resign and draw options
+where appropriate - Board and piece customization - Sound and vibration
+settings
+
+============================================================ 8. GAME 3 —
+16 GUTI (SHOLO GUTI)
+============================================================
+
+Create a complete playable 16 Guti game.
+
+IMPORTANT RULES REQUIREMENT: 16 Guti has regional rule variations.
+Implement a documented standard/default variant, provide a clear Rules
+page, and structure the rules engine so a different variant can be added
+later. Do not invent or mix rules without documenting them.
+
+VISUALS: - Traditional board layout with clearly visible lines and
+intersections - Original wooden, stone, or clean modern board
+materials - Distinct player pieces with realistic depth and shadows -
+Clear selected-piece and legal-move indicators - Optional realistic 3D
+view and classic 2D view
+
+GAMEPLAY: - Correct board graph and legal movement - Correct turn
+switching - Valid capture logic for the selected rule variant - Prevent
+illegal moves - Detect win/loss/draw conditions according to documented
+rules - Move history - Restart, pause, resume, rematch - Undo if
+implemented safely - Tutorial / Rules page
+
+MODES: - Local 2-player pass-and-play - Player vs AI - Practice mode if
+supported
+
+AI: - Beginner, Normal, Expert - AI must evaluate legal moves and
+captures and use the same rules as the player. - No fake or random-only
+AI.
+
+============================================================ 9. REALISM,
+GRAPHICS, AND PERFORMANCE
+============================================================
+
+Target a high-quality realistic appearance, but never sacrifice gameplay
+correctness or device stability.
+
+GRAPHICS: - Detailed original 3D models and high-resolution textures -
+Physically based materials where supported - Appropriate ambient and
+direct lighting - Contact shadows and ambient occlusion where
+supported - Natural reflections where appropriate - Smooth animation and
+carefully tuned camera movement - High-quality UI and transitions -
+Avoid excessive post-processing on low-end devices
+
+QUALITY PRESETS: - Low - Medium - High - Ultra - Custom
+
+Automatically recommend a preset based on device capability, while
+allowing the player to change it. Do not claim 4K rendering or 90/120
+FPS unless the device, renderer, assets, and actual measured performance
+support it.
+
+FRAME RATE: - Aim for stable 60 FPS on capable devices. - Support higher
+refresh rates only where genuinely available and tested. - On lower-end
+devices, prioritize stable frame pacing and responsive controls over
+visual effects.
+
+PERFORMANCE: - Load assets on demand. - Release unused resources. -
+Avoid memory leaks. - Optimize textures and 3D models. - Provide
+fallback rendering for unsupported devices. - Test on more than one
+performance tier where possible. - Make touch input responsive and
+accurate. - Include a Battery Saver option.
+
+============================================================ 10. VIRTUAL
+GAMING ROOM ============================================================
+
+Add an optional Virtual Gaming Room experience.
+
+Possible environments: - Classic Wooden Room - Modern Gaming Room -
+Luxury Room - Nature-Inspired Room - Minimal White Room
+
+Features: - 3D gaming table - Board placed correctly on the table -
+Ambient environment sound (optional) - Adjustable lighting presets -
+Camera angle and zoom - Environment selection - Performance-aware
+effects
+
+The virtual room must remain optional. A player should be able to launch
+a game directly without loading a heavy room scene.
+
+============================================================ 11. STUDIO
+— COMPLETE CUSTOMIZATION CENTER
+============================================================
+
+Create a dedicated Studio tab with live preview and actual application
+of changes.
+
+Studio sections: 1. Theme Studio 2. Board Studio 3. Background Studio 4.
+Player Studio 5. Avatar Studio 6. Sound Studio 7. Animation Studio 8. 3D
+Design Studio 9. Game Settings Studio 10. My Custom Designs
+
+THEME STUDIO: - Include at least 100 distinct, usable theme presets over
+the planned asset delivery, grouped into categories. - Categories may
+include White, Dark, Glass, Nature, Wooden, Colorful, and Minimal. -
+Premium White is the default app theme. - All included themes must be
+free and unlocked. - Themes must be genuinely different, not merely
+duplicate entries with renamed labels. - Provide preview, apply, reset,
+favorite, and save custom theme options.
+
+BOARD STUDIO: - Board color - Wood/material selection - Border/frame
+appearance - Surface pattern - Table appearance - Lighting preset -
+Shadow quality - Board background - Restore defaults
+
+BACKGROUND STUDIO: - Built-in offline wallpapers - Solid colors -
+Gradients - Gallery image selection using Android’s system Photo
+Picker - Fit/crop/position controls - Blur where appropriate - Restore
+defaults
+
+PLAYER STUDIO: - Player name - Profile image/avatar - Profile
+background - Profile frame - Badges and titles earned through gameplay -
+Separate local player profiles - Do not imply that cosmetic items affect
+game fairness.
+
+PIECE CUSTOMIZATION: - Carrom coin and striker appearances - Chess piece
+sets - 16 Guti piece appearances - All included cosmetic options free -
+Keep piece dimensions and hitboxes consistent so skins never alter
+gameplay physics.
+
+SOUND STUDIO: - Per-game volume - Sound effects volume - Background
+music volume - Ambient volume - Mute controls - Included original sound
+packs - Preview sound before applying - All included packs free
+
+ANIMATION STUDIO: - Animation quality - Movement speed options where
+appropriate - UI transition preferences - Victory animation
+preferences - Particle effects toggle - Haptic feedback toggle -
+Reduced-motion option
+
+LIVE PREVIEW: - Show a real preview of selected theme, board, piece,
+background, or material. - Applying a customization must update the
+actual game/app, not only the preview. - Save, rename, duplicate,
+delete, favorite, and apply custom presets. - Provide Restore Default
+for each section. - Persist user choices locally.
+
+============================================================ 12.
+ORIGINAL SOUND LIBRARY — 100+ SOUNDS
+============================================================
+
+Plan an offline library of at least 100 distinct sound effects across
+the application and games.
+
+Sound groups may include: - Carrom striker movement, striker impact,
+coin collision, rail collision, pocket, turn, foul, victory, defeat -
+Chess piece pickup/move/capture, check, checkmate, clock, turn,
+victory - 16 Guti selection, movement, capture, turn, victory, defeat -
+UI clicks, navigation, notifications, menu transitions - Optional room
+ambience and background music
+
+REQUIREMENTS: - Use original recordings, commissioned sounds, or assets
+with clear redistribution rights. - Do not rip copyrighted sound effects
+or music from other games. - Include an asset/license inventory. - All
+included sounds must work offline. - Provide volume control and mute. -
+Avoid playing overlapping sounds excessively. - Use audio focus
+appropriately and pause or reduce audio when required by Android
+lifecycle.
+
+============================================================ 13. PLAYER
+PROFILES, HISTORY, STATISTICS, AND ACHIEVEMENTS
+============================================================
+
+LOCAL PLAYER PROFILES: - Multiple profiles on one device - Player name -
+Avatar/profile image - Profile frame - Local statistics - Favorite games
+
+STATISTICS: - Games played - Wins and losses - Draws where applicable -
+Win rate - Game-specific statistics - Recent matches - Best achievements
+
+ACHIEVEMENTS: - First match completed - Game-specific milestones - Chess
+achievements - Carrom achievements - 16 Guti achievements - Milestone
+badges
+
+Do not award achievements for actions that were not verified by actual
+game state.
+
+GAME HISTORY: - Save completed match summaries - Save timestamps and
+result - Resume only when the game state is safely persisted - Provide
+clear delete-history controls - Keep all data local
+
+============================================================ 14.
+TOURNAMENT, DAILY CHALLENGE, AND REPLAY
+============================================================
+
+Add these features only when their functionality is complete and tested.
+
+TOURNAMENT MODE: - Local tournament setup - Player selection - Match
+format - Scoreboard - Bracket or round progression - Tournament history
+
+DAILY CHALLENGE: - Offline challenge content bundled with the app - Do
+not require internet or pretend a challenge changes daily based on a
+server. - Use device-local date only if a daily rotation is
+implemented. - Provide a way to reset or replay practice content.
+
+REPLAY: - Save deterministic game events or sufficient state to replay a
+match. - Replay must reflect actual moves and outcomes. - Do not provide
+a non-functional Replay button.
+
+============================================================ 15. FUTURE
+GAME EXPANSION
+============================================================
+
+Version 1.0 contains only: - Carrom - Chess - 16 Guti
+
+Plan future categories and games without showing them as playable until
+implemented.
+
+Potential future games: Board: Ludo, Checkers, Backgammon, Reversi,
+Connect Four, Tic Tac Toe, Dots & Boxes Puzzle: Sudoku, 2048, Block
+Puzzle, Minesweeper Arcade: Snake, Brick Breaker Card: Solitaire, Memory
+Cards Strategy: additional turn-based strategy games Casual: additional
+offline mini games
+
+GAME MODULE REGISTRY: - Each game provides ID, name, category, icon,
+description, version, supported modes, and launch destination. - Home
+and Games screens read from the registry. - Future games can be added as
+independent modules. - Coming Soon items must be clearly disabled and
+must not launch fake screens. - Keep game assets and rules isolated by
+module.
+
+============================================================ 16.
+SETTINGS AND CONTROL CENTER
+============================================================
+
+Provide: - Theme selection - Sound ON/OFF and volume - Music ON/OFF and
+volume - Vibration ON/OFF - Haptic feedback ON/OFF - Animation ON/OFF -
+Reduced motion - Graphics quality - FPS preference where supported -
+Battery Saver - Language selection (English and Bangla if translations
+are complete) - Data/storage information - Backup and restore - Reset
+customization - Clear game history - About app - Privacy information
+
+The app should use Android system APIs and permission prompts
+appropriately. Do not request unnecessary permissions.
+
+============================================================ 17. OFFLINE
+DATA AND STORAGE
+============================================================
+
+Use Room Database for structured local data and DataStore for
+preferences.
+
+Suggested local entities: - PlayerProfile - GameSession - GameHistory -
+GameStatistics - Achievement - FavoriteGame - CustomTheme -
+CustomBoard - CustomBackground - CustomPreset - UserGameSettings -
+Tournament - SavedReplay (if replay is implemented)
+
+Requirements: - No login required. - No cloud database. - No Supabase or
+Firebase. - No mandatory internet connection. - Persist data across app
+restarts. - Handle database migrations. - Validate imported backup
+files. - Provide user-controlled local backup/restore. - Do not store
+private data unnecessarily.
+
+============================================================ 18. APP
+ICON, SPLASH SCREEN, AND VISUAL QUALITY
+============================================================
+
+Create: - Original app logo - Android adaptive launcher icon - Splash
+screen - Consistent typography - Consistent color system - Game-specific
+loading screens - Empty states - Error states - Confirmation dialogs -
+App screenshots for documentation if possible
+
+Default app appearance must be Premium White. Other themes can be
+selected in Studio.
+
+Do not use random emoji as final game icons. Use a consistent, original
+icon set.
+
+============================================================ 19. TESTING
+AND QUALITY ASSURANCE
+============================================================
+
+Before release, perform:
+
+BUILD TESTS: - Clean Gradle build - Debug build - Release build -
+Dependency and license checks - Verify applicationId and version -
+Verify APK output files
+
+GAME TESTS: - Carrom physics and collision tests - Pocket detection
+tests - Queen/cover and foul rule tests - Chess legal move tests -
+Castling, en passant, promotion, checkmate and stalemate tests - 16 Guti
+legal move, capture, turn, and win-condition tests - AI legal move
+tests - Save/resume tests - Input tests at different aspect ratios and
+screen sizes
+
+UI TESTS: - Navigation - Studio customization apply/reset - Theme
+persistence - Sound settings - Player profile persistence -
+Accessibility and touch target checks
+
+DEVICE TESTS: - Test on emulator and physical Android device if
+available. - Check low-memory behavior. - Check app pause/resume and
+process recreation. - Check offline operation with network disabled. -
+Check battery and thermal behavior during gameplay. - Check different
+screen sizes and aspect ratios.
+
+Do not claim that physical-device tests were completed if only an
+emulator was used. Clearly report what was actually tested.
+
+============================================================ 20. APK
+BUILD AND OUTPUT REQUIREMENTS
+============================================================
+
+The final deliverable must include an installable Android APK.
+
+App display name: Prachurjo Games
+
+Application ID: pro.prachurjo.games
+
+Version: 1.0.0
+
+APK filename: Prachurjo-Games-v1.0.0.apk
+
+Create this output structure in the project root:
+
+PrachurjoGames/ build-output/ debug/ Prachurjo-Games-v1.0.0-debug.apk
+release/ Prachurjo-Games-v1.0.0.apk BUILD-REPORT.txt
+
+Build requirements: - Build a debug APK for development/testing. - Build
+a release APK for installation/distribution. - Use a valid release
+signing configuration. - Never embed passwords or signing secrets in
+source code or commit them to version control. - If a release keystore
+or credentials are not available, explain exactly what is needed and
+still provide a debug APK if the build succeeds. - Verify that the APK
+file exists and is non-empty. - Report the exact absolute and
+project-relative APK paths. - Report APK file size. - Report application
+ID, version name, and version code. - Report build result and any
+remaining warnings/errors. - Do not say “APK built successfully” unless
+the output file has actually been created and checked. - Do not
+fabricate an APK path or file size. - If the build fails, provide the
+exact relevant error and the next corrective action. - Do not leave
+temporary or obsolete APKs with confusing names in the release folder.
+
+Expected release APK path:
+PrachurjoGames/build-output/release/Prachurjo-Games-v1.0.0.apk
+
+Also write a BUILD-REPORT.txt containing: - Build date/time - Build
+variant - App name - Application ID - Version - APK filename - APK file
+size - Exact APK location - Signing status (do not reveal secrets) -
+Tests executed - Tests passed/failed - Known limitations - Build
+warnings/errors
+
+At the end of the task, print a clear summary: 1. Was the project build
+successful? 2. Was the APK created? 3. What is the exact APK filename?
+4. Where exactly is the APK stored? 5. What is the APK size? 6. Which
+tests were run? 7. What remains incomplete?
+
+============================================================ 21.
+DOCUMENTATION AND HANDOFF
+============================================================
+
+Create a README.md with: - Project overview - Features implemented in
+Version 1.0 - Architecture - Technology choices - Build instructions -
+How to run in Android Studio - How to add a future game module - How to
+add licensed sound/graphics assets - How to create a signed release
+APK - Known limitations
+
+Create a clear future-game integration guide. A developer should be able
+to add a new game without changing the existing Carrom, Chess, or 16
+Guti rules engines.
+
+============================================================ 22.
+IMPLEMENTATION ORDER
+============================================================
+
+Follow this order:
+
+PHASE 1 — AUDIT AND FOUNDATION - Inspect existing project and Gradle
+setup. - Confirm package/application ID. - Establish modular
+architecture. - Establish design system and navigation. - Establish Room
+and DataStore. - Create branding and app icon.
+
+PHASE 2 — COMPLETE GAME ENGINES - Implement and test Chess rules
+engine. - Implement and test 16 Guti rules engine with documented
+variant. - Implement Carrom physics and rules. - Keep logic independent
+from rendering.
+
+PHASE 3 — GAMEPLAY PRESENTATION - Create board assets and game scenes. -
+Add realistic materials, lighting, shadows, camera, and animations. -
+Add controls, sounds, local modes, and AI. - Validate touch mapping and
+gameplay correctness.
+
+PHASE 4 — STUDIO AND SHARED FEATURES - Themes and customization - Sound
+library - Player profiles - Statistics and achievements - Save/load -
+Settings - Virtual room, if performance allows
+
+PHASE 5 — TEST AND OPTIMIZE - Automated tests - Offline tests -
+Performance tests - Device compatibility - Accessibility checks - Fix
+crashes and major defects
+
+PHASE 6 — BUILD AND HANDOFF - Generate debug and release APKs - Verify
+output files - Create BUILD-REPORT.txt - Create README.md - Report exact
+APK location and remaining limitations
+
+============================================================ 23.
+NON-NEGOTIABLE ACCEPTANCE CRITERIA
+============================================================
+
+The Version 1.0 release is acceptable only when:
+
+1.  App launches and displays correct Prachurjo Games branding.
+2.  Home, Games, Studio, Awards, and Profile navigation works.
+3.  Carrom is genuinely playable with functioning physics, rules, and
+    turn management.
+4.  Chess is genuinely playable with correct legal move validation and
+    game outcomes.
+5.  16 Guti is genuinely playable with a documented rules variant and
+    correct legal move/capture handling.
+6.  Local two-player play works for all three games.
+7.  AI modes work only where implemented and make legal, reasoned moves.
+8.  Offline play works with network disabled.
+9.  Themes and customization choices actually apply and persist.
+10. All included customization options are free and unlocked.
+11. No fake buttons, fake statistics, fake AI, or fake gameplay.
+12. No unresolved critical crashes or data-loss defects.
+13. Build report accurately states test coverage and limitations.
+14. APK is created, checked, and its exact location is reported.
+
+If time or tooling limits prevent all planned features from being
+completed, prioritize a stable, fully playable Version 1.0 with the
+three core games. Clearly label deferred features in the report. Never
+sacrifice correct game logic or app stability to claim that every
+planned feature is complete.
+
+FINAL INSTRUCTION: Build Prachurjo Games as a real, expandable, offline
+Android gaming platform—not just a visual demo. Deliver the working
+Android project, documentation, verified APK output, and an honest
+build/test report.

@@ -1,0 +1,6 @@
+{
+  "name": "Prachurjo Games",
+  "description": "Offline realistic 3D board & strategy gaming platform by Prachurjo Sorkar Porosh featuring Carrom, Chess, and 16 Guti with Studio customization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

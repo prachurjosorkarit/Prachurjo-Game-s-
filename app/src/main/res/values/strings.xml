@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prachurjo Games</string>
+    <string name="app_tagline">Play Beyond Imagination.</string>
+    <string name="developer_name">Prachurjo Sorkar Porosh</string>
+    <string name="version_label">Version 1.0.0</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_games">Games</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_awards">Awards</string>
+    <string name="nav_profile">Profile</string>
+    <string name="search_games_hint">Search Carrom, Chess, 16 Guti…</string>
+    <string name="coming_soon_badge">Coming Soon</string>
+    <string name="offline_ready_badge">100% Offline</string>
+</resources>

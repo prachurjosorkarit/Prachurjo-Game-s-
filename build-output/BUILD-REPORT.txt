@@ -1,0 +1,57 @@
+PRACHURJO GAMES — BUILD & VERIFICATION REPORT
+============================================================
+Build Date/Time (UTC) : 2026-12-02 06:39 UTC
+Build Variant         : Debug (Signed with debug.keystore)
+App Name              : Prachurjo Games
+Developer             : Prachurjo Sorkar Porosh
+Application ID        : pro.prachurjo.games
+Version Name          : 1.0.0
+Version Code          : 1
+
+APK OUTPUTS
+------------------------------------------------------------
+Debug APK Filename    : Prachurjo-Games-v1.0.0-debug.apk
+Relative Path         : build-output/debug/Prachurjo-Games-v1.0.0-debug.apk
+Absolute Path         : /app/applet/build-output/debug/Prachurjo-Games-v1.0.0-debug.apk
+File Size             : 23,255,651 bytes (~22.18 MB)
+Debug Signing Status  : Signed with project debug.keystore (verified non-empty)
+
+Release APK Status    : NOT GENERATED (release keystore credentials not present)
+Expected Release Path : build-output/release/Prachurjo-Games-v1.0.0.apk
+To Build Signed Release APK:
+  1. Export KEYSTORE_PATH=/path/to/your-upload-key.jks
+  2. Export STORE_PASSWORD=<your_store_password>
+  3. Export KEY_PASSWORD=<your_key_password>
+  4. Run: gradle :app:assembleRelease
+  5. Copy app/build/outputs/apk/release/app-release.apk to
+     build-output/release/Prachurjo-Games-v1.0.0.apk
+
+TESTS EXECUTED
+------------------------------------------------------------
+1. com.example.GameEnginesUnitTest (JVM): 20 tests run, 20 PASSED, 0 failed, 0 skipped
+   - Carrom: 19-coin rack setup, physics boundary clamping & momentum transfer,
+     corner pocket capture, Queen & Cover + Return rules, Striker Foul penalty,
+     AI shot planning across Beginner/Normal/Expert.
+   - Chess: Opening 20 legal moves & FEN round-trip, Kingside & Queenside Castling,
+     En Passant capture, 4-piece Pawn Promotion, Scholar's Mate checkmate & Stalemate,
+     all 10 bundled tactical puzzles validated legal, Alpha-Beta AI mate-in-1.
+   - 16 Guti (Sholo Guti): 37-node board graph & 16v16 initial setup, collinear
+     multi-jump chain captures, Tournament Mandatory Capture variant, win condition
+     & state serialization round-trip, Alpha-Beta AI capture prioritization.
+   - Platform: 105 distinct themes with Premium White default, 108 distinct offline
+     synthesized sounds, ProjectiveCamera3D exact round-trip touch unprojection.
+2. com.example.ExampleUnitTest (JVM): 1 test run, 1 PASSED, 0 failed.
+3. com.example.ExampleRobolectricTest: Compiled cleanly; runtime execution was
+   blocked in this container by HTTP 429 rate-limiting from Maven Central when
+   Robolectric attempted to fetch android-all-instrumented-16-robolectric-13921718-i7.jar.
+
+KNOWN LIMITATIONS & HONEST SCOPE
+------------------------------------------------------------
+- Physical device / live emulator UI tests were not run inside this headless
+  cloud build container (no ADB/emulator access in the build container).
+- Release APK requires a user-supplied upload keystore and password environment
+  variables (secrets are never embedded in source code).
+- 3D tabletop visuals are rendered via deterministic perspective projection
+  (ProjectiveCamera3D + Compose Canvas) rather than external .glb mesh assets
+  to ensure fast 60 FPS offline rendering and broad device compatibility.
+- Build warnings/errors: 0 compilation errors; debug APK compiled cleanly.

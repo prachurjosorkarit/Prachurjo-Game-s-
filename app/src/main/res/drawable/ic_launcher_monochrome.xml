@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Carrom ring + stylized chess knight monochrome emblem -->
+    <path
+        android:fillColor="#000000"
+        android:pathData="M54,24A30,30 0,1 0,84 54A30,30 0,0 0,54 24ZM54,30A24,24 0,1 1,30 54A24,24 0,0 1,54 30Z" />
+    <path
+        android:fillColor="#000000"
+        android:pathData="M43,70L65,70L65,66L43,66ZM46,64L62,64L60,55C63,52 65,48 64,43C63,39 59,36 54,36L52,33L49,37L44,41L46,45L51,43L52,47C48,49 46,54 46,64Z" />
+</vector>
